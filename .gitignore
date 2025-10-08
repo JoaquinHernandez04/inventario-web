@@ -1,0 +1,14 @@
+# Node/Vite
+node_modules/
+npm-debug.log*
+dist/
+build/
+
+# Env (Vite)
+.env
+.env.*
+.vite/
+
+# Editor/OS
+.DS_Store
+.vscode/
