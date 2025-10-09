@@ -4,17 +4,17 @@
 box-sizing: border-box;
     margin: 0;
     padding: 0;
-transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
 }
 
 body {
 font-family: 'Inter', system-ui, sans-serif;
-background-color: var(--bg);
+    background-color: var(--bg);
     color: var(--text);
 }
 
 :root {
-    --bg: #0d0d0d;
+--bg: #0d0d0d;
     --bg-card: #1a1a1a;
     --text: #e0e0e0;
     --accent: #4dabf7;
@@ -23,7 +23,7 @@ background-color: var(--bg);
 }
 
 .light {
-    --bg: #f8f9fa;
+--bg: #f8f9fa;
     --bg-card: #ffffff;
     --text: #222;
     --accent: #007bff;
@@ -37,12 +37,12 @@ min-height: 100vh;
     flex-direction: column;
 }
 
-/* Navbar */
+/* 🔝 Navbar */
 .navbar {
 display: flex;
     justify-content: space-between;
     align-items: center;
-background-color: var(--bg-card);
+    background-color: var(--bg-card);
     border-bottom: 1px solid var(--border);
     padding: 12px 24px;
     position: sticky;
@@ -54,13 +54,13 @@ box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 .logo {
 font-weight: 700;
     font-size: 1.2rem;
-color: var(--accent);
+    color: var(--accent);
 }
 
-/* Botones navegación */
+/* 🌐 Nav Buttons */
 .nav-btn {
 background: transparent;
-border: 1px solid var(--border);
+    border: 1px solid var(--border);
     color: var(--text);
     border-radius: 6px;
     padding: 8px 14px;
@@ -79,9 +79,9 @@ background-color: var(--accent);
     border: none;
 }
 
-/* Botón de tema */
+/* 🌗 Toggle */
 .theme-toggle {
-    background: var(--accent);
+background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 50%;
@@ -94,10 +94,10 @@ background-color: var(--accent);
 }
 
 .theme-toggle:hover {
-    transform: scale(1.1);
+transform: scale(1.1);
 }
 
-/* Contenido */
+/* 📱 Main content */
 .content {
 flex: 1;
     width: 90%;
@@ -105,7 +105,7 @@ flex: 1;
     margin: 30px auto;
 }
 
-/* Tarjetas */
+/* 🧱 Card */
 .card {
 background-color: var(--bg-card);
     border-radius: 10px;
@@ -116,7 +116,7 @@ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 @keyframes fadeIn {
-    from {
+from {
         opacity: 0;
         transform: translateY(10px);
     }
@@ -127,13 +127,13 @@ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
 }
 
-/* Inputs y botones */
+/* 🧩 Inputs y botones */
 input,
 select {
     padding: 10px;
-border: 1px solid var(--border);
+    border: 1px solid var(--border);
     border-radius: 6px;
-background-color: var(--input-bg);
+    background-color: var(--input-bg);
     color: var(--text);
     width: 100%;
 }
@@ -145,14 +145,14 @@ background-color: var(--accent);
     border-radius: 6px;
     padding: 10px 16px;
     cursor: pointer;
-transition: 0.3s;
+    transition: 0.3s;
 }
 
 button:hover {
 background-color: #5bb8ff;
 }
 
-/* Tablas */
+/* 🧾 Tablas */
 table {
 width: 100%;
     border-collapse: collapse;
@@ -161,35 +161,66 @@ th,
 td {
     text-align: left;
     padding: 10px 6px;
-border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 th {
-    color: var(--accent);
+color: var(--accent);
 }
 
-/* Responsive */
+/* ✅ Eliminar puntos de listas */
+ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+li {
+    padding: 4px 0;
+}
+
+/* 📱 Responsive */
 @media (max-width: 768px) {
 .navbar {
-        flex-direction: column;
-        align-items: flex-start;
+    flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .logo {
+        width: auto;
+    }
+    
+    nav {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
     }
 
-  .nav-btn {
-    margin: 6px 0;
+  .nav-btn,
+  .theme-toggle {
+      margin: 0;
   }
-form {
+
+  form {
     display: flex;
     flex-direction: column;
-}
+
 
 input,
-select,
-button {
+    select,
+    button {
     width: 100%;
-}
+
 
 table {
     font-size: 14px;
+
+}
+
+}
 }
 }
