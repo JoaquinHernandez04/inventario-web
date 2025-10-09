@@ -1,4 +1,4 @@
-const BASE_URL = "https://inventario-api-plw6.onrender.com";
+const BASE = "https://inventario-api-plw6.onrender.com";
 const KEY  = import.meta.env.VITE_API_KEY;
 
 async function request(path, opts = {}) {
