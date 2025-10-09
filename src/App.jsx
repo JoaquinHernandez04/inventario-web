@@ -6,7 +6,6 @@ export default function App() {
     const [prods, setProds] = useState([]);
     const [catName, setCatName] = useState("");
 
-    // formulario producto
     const [pForm, setPForm] = useState({
         name: "",
         sku: "",
@@ -20,19 +19,18 @@ export default function App() {
     async function load() {
         const [c, p] = await Promise.all([api.categories.list(), api.products.list()]);
         setCats(c);
-        // enriquecemos con stock calculado en paralelo
-        const withStock = await Promise.all(
-            p.map(async (prod) => {
-                try {
-                    const s = await api.products.stock(prod.id);
-                    return { ...prod, stock: s.stock };
-                } catch {
-                    return { ...prod, stock: "?" };
-                }
-            })
-        );
-        setProds(withStock);
-    }
+      const withStock = await Promise.all(
+          p.map(async (prod) => {
+              try {
+                  const s = await api.products.stock(prod.id);
+                  return { ...prod, stock: s.stock };
+              } catch {
+                  return { ...prod, stock: "?" };
+              }
+          })
+      );
+      setProds(withStock);
+  }
 
     async function addCategory(e) {
         e.preventDefault();
@@ -166,29 +164,33 @@ export default function App() {
   );
 }
 
-// --- Estilos modernos y responsivos ---
+// --- 🎨 Estilos modo oscuro elegante ---
 const styles = {
     container: {
         maxWidth: 1000,
         margin: "20px auto",
         fontFamily: "Inter, system-ui, sans-serif",
         padding: "0 10px",
+        backgroundColor: "#121212",
+        color: "#e0e0e0",
+        minHeight: "100vh",
     },
     title: {
         textAlign: "center",
-        color: "#007bff",
-        marginBottom: 20,
+        color: "#4dabf7",
+        marginBottom: 30,
+        fontWeight: 700,
     },
     subtitle: {
         marginBottom: 10,
-        color: "#333",
+        color: "#f1f1f1",
     },
     card: {
-        background: "#fff",
-        borderRadius: 12,
-        padding: 20,
-        marginBottom: 20,
-        boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
+      background: "#1e1e1e",
+      borderRadius: 12,
+      padding: 20,
+        marginBottom: 25,
+        boxShadow: "0 2px 8px rgba(0,0,0,0.4)",
     },
     formRow: {
         display: "flex",
@@ -203,20 +205,23 @@ const styles = {
         alignItems: "center",
     },
     input: {
-        padding: 8,
-        border: "1px solid #ccc",
-        borderRadius: 6,
-        fontSize: 14,
-        flex: 1,
+      padding: 10,
+      border: "1px solid #333",
+      borderRadius: 6,
+      fontSize: 14,
+      background: "#2a2a2a",
+      color: "#eee",
+      flex: 1,
+      outline: "none",
     },
     button: {
-        background: "#007bff",
-        color: "white",
-        border: "none",
-        borderRadius: 6,
-        padding: "8px 14px",
-        cursor: "pointer",
-        transition: "background 0.3s",
+      background: "#4dabf7",
+      color: "white",
+      border: "none",
+      borderRadius: 6,
+      padding: "10px 16px",
+      cursor: "pointer",
+        transition: "background 0.3s, transform 0.2s",
     },
     list: {
         listStyle: "none",
@@ -225,7 +230,7 @@ const styles = {
     },
     listItem: {
         padding: "6px 0",
-        borderBottom: "1px solid #eee",
+        borderBottom: "1px solid #333",
     },
     table: {
         width: "100%",
@@ -234,12 +239,14 @@ const styles = {
     },
     th: {
         textAlign: "left",
-        padding: "8px 6px",
-        borderBottom: "1px solid #ddd",
+        padding: "10px 6px",
+        borderBottom: "2px solid #333",
+        color: "#81d4fa",
+        fontWeight: 600,
     },
     td: {
-        padding: "8px 6px",
-        borderBottom: "1px solid #f1f1f1",
+        padding: "10px 6px",
+        borderBottom: "1px solid #2a2a2a",
     },
     tr: {
         transition: "background 0.2s",
