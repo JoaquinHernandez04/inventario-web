@@ -1,56 +1,57 @@
-const BASE = "https://inventario-api-plw6.onrender.com";
-const KEY  = import.meta.env.VITE_API_KEY;
+const BASE_URL = "https://inventario-api-plw6.onrender.com";
+const API_KEY = "super-secreta-123"; // debe coincidir con la del backend
 
-async function request(path, opts = {}) {
-  const headers = { "x-api-key": KEY, ...(opts.headers || {}) };
-  const res = await fetch(`${BASE}/api${path}`, { ...opts, headers });
+// --- FUNCIONES AUXILIARES ---
+async function request(path, options = {}) {
+    const res = await fetch(`${BASE_URL}${path}`, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            "x-api-key": API_KEY,
+            ...(options.headers || {}),
+        },
+    });
+
   if (!res.ok) {
-    let msg = `HTTP ${res.status}`;
-    try { msg += ` - ${await res.text()}` } catch {}
-    throw new Error(msg);
+      const msg = await res.text();
+      throw new Error(`Error ${res.status}: ${msg}`);
   }
-  if (res.status === 204) return null;
-  return res.json();
+
+    // Si hay contenido, parseamos JSON
+    const contentType = res.headers.get("content-type");
+    if (contentType && contentType.includes("application/json")) {
+        return await res.json();
+    }
+    return null;
 }
 
+// --- ENDPOINTS DE LA API ---
 export const api = {
   categories: {
-    list: () => request("/categories"),
+        list: () => request("/api/categories"),
     create: (name) =>
-      request("/categories", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        request("/api/categories", {
+          method: "POST",
         body: JSON.stringify({ name }),
       }),
   },
+
   products: {
-    list: () => request("/products"),
+      list: () => request("/api/products"),
     create: (data) =>
-      request("/products", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        request("/api/products", {
+          method: "POST",
         body: JSON.stringify(data),
       }),
-    stock: (id) => request(`/products/${id}/stock`),
-    update: (id, data) =>
-    request(`/products/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    }),
-  remove: (id) =>
-    request(`/products/${id}`, { method: "DELETE" }),
+      stock: (id) => request(`/api/products/${id}/stock`),
   },
+
   movements: {
-    list: (productId) =>
-      request(`/movements${productId ? `?productId=${productId}` : ""}`),
+      list: () => request("/api/movements"),
     create: (data) =>
-      request("/movements", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        request("/api/movements", {
+          method: "POST",
         body: JSON.stringify(data),
       }),
-    remove: (id) => request(`/movements/${id}`, { method: "DELETE" }),
-  },
-  
+    },
 };
