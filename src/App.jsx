@@ -1,16 +1,26 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Home from "./pages/Home";
 import Movements from "./pages/Movements";
 import "./App.css";
 
 export default function App() {
     const [view, setView] = useState("home");
+    const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
+
+    useEffect(() => {
+        document.body.className = theme === "light" ? "light" : "";
+        localStorage.setItem("theme", theme);
+    }, [theme]);
+
+    function toggleTheme() {
+        setTheme(theme === "dark" ? "light" : "dark");
+    }
 
   return (
       <div className="app">
           <header className="navbar">
               <div className="logo">
-                  <span role="img" aria-label="box">📦</span> Inventario Pro
+                  📦 Inventario Pro
               </div>
               <nav>
                   <button
@@ -24,6 +34,9 @@ export default function App() {
                       onClick={() => setView("movements")}
                   >
                       Movimientos
+                  </button>
+                  <button className="theme-toggle" onClick={toggleTheme}>
+                      {theme === "dark" ? "🌞" : "🌙"}
                   </button>
               </nav>
           </header>

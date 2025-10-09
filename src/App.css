@@ -1,47 +1,67 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
 * {
-    box-sizing: border-box;
+box-sizing: border-box;
     margin: 0;
     padding: 0;
+transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
 }
 
 body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background-color: #0d0d0d;
-    color: #e0e0e0;
+font-family: 'Inter', system-ui, sans-serif;
+background-color: var(--bg);
+    color: var(--text);
+}
+
+:root {
+    --bg: #0d0d0d;
+    --bg-card: #1a1a1a;
+    --text: #e0e0e0;
+    --accent: #4dabf7;
+    --border: #222;
+    --input-bg: #2a2a2a;
+}
+
+.light {
+    --bg: #f8f9fa;
+    --bg-card: #ffffff;
+    --text: #222;
+    --accent: #007bff;
+    --border: #ccc;
+    --input-bg: #f0f0f0;
 }
 
 .app {
-    min-height: 100vh;
+min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* 🔝 Navbar */
+/* Navbar */
 .navbar {
-    display: flex;
+display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #111;
-    border-bottom: 1px solid #222;
+background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
     padding: 12px 24px;
     position: sticky;
     top: 0;
     z-index: 100;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .logo {
 font-weight: 700;
     font-size: 1.2rem;
-    color: #4dabf7;
+color: var(--accent);
 }
 
-/* 🌐 Nav Buttons */
+/* Botones navegación */
 .nav-btn {
-    background: transparent;
-    border: 1px solid #333;
-    color: #ccc;
+background: transparent;
+border: 1px solid var(--border);
+    color: var(--text);
     border-radius: 6px;
     padding: 8px 14px;
     cursor: pointer;
@@ -50,92 +70,126 @@ font-weight: 700;
 }
 
 .nav-btn:hover {
-    background-color: #222;
+background-color: var(--input-bg);
 }
 
 .nav-btn.active {
-    background-color: #4dabf7;
+background-color: var(--accent);
     color: #fff;
     border: none;
 }
 
-/* 📱 Main content */
+/* Botón de tema */
+.theme-toggle {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Contenido */
 .content {
-    flex: 1;
+flex: 1;
     width: 90%;
     max-width: 1200px;
     margin: 30px auto;
 }
 
-/* 🧱 Card */
+/* Tarjetas */
 .card {
-    background-color: #1a1a1a;
+background-color: var(--bg-card);
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.4s ease-in-out;
 }
 
-.card h2 {
-    color: #f1f1f1;
-    margin-bottom: 12px;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* 🧩 Inputs y botones */
+/* Inputs y botones */
 input,
 select {
     padding: 10px;
-    border: 1px solid #333;
+border: 1px solid var(--border);
     border-radius: 6px;
-    background-color: #2a2a2a;
-    color: #eee;
+background-color: var(--input-bg);
+    color: var(--text);
     width: 100%;
 }
+
 button {
-    background-color: #4dabf7;
+background-color: var(--accent);
     color: white;
     border: none;
     border-radius: 6px;
     padding: 10px 16px;
     cursor: pointer;
-    transition: background 0.3s;
-}
-button:hover {
-    background-color: #5bb8ff;
+transition: 0.3s;
 }
 
-/* 🧾 Tablas */
+button:hover {
+background-color: #5bb8ff;
+}
+
+/* Tablas */
 table {
-    width: 100%;
+width: 100%;
     border-collapse: collapse;
 }
 th,
 td {
     text-align: left;
     padding: 10px 6px;
-    border-bottom: 1px solid #222;
+border-bottom: 1px solid var(--border);
 }
+
 th {
-    color: #81d4fa;
+    color: var(--accent);
 }
 
-/* 📜 Lista */
-.list {
-    list-style: none;
-}
-.list-item {
-    padding: 6px 0;
-    border-bottom: 1px solid #333;
-}
-
-/* 📱 Responsive */
+/* Responsive */
 @media (max-width: 768px) {
-    .navbar {
+.navbar {
         flex-direction: column;
         align-items: flex-start;
     }
 
   .nav-btn {
-      margin: 6px 0;
+    margin: 6px 0;
   }
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input,
+select,
+button {
+    width: 100%;
+}
+
+table {
+    font-size: 14px;
+}
 }

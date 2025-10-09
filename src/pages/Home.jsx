@@ -6,6 +6,7 @@ export default function Home() {
   const [prods, setProds] = useState([]);
     const [catName, setCatName] = useState("");
   const [pForm, setPForm] = useState({
+      id: null,
       name: "",
       sku: "",
       priceCents: "",
@@ -41,21 +42,49 @@ export default function Home() {
     await load();
   }
 
-    async function addProduct(e) {
+    async function saveProduct(e) {
     e.preventDefault();
-    const { name, sku, priceCents, categoryId, description } = pForm;
+      const { id, name, sku, priceCents, categoryId, description } = pForm;
       if (!name || !sku || !priceCents || !categoryId) {
-          alert("Completá nombre, SKU, precio y categoría");
+        alert("Completá todos los campos");
       return;
     }
-    await api.products.create({
-      name,
-      sku,
-      priceCents: Number(priceCents),
-      description: description?.trim() || null,
-      categoryId: Number(categoryId),
-    });
-      setPForm({ name: "", sku: "", priceCents: "", categoryId: "", description: "" });
+
+      if (id) {
+          await api.products.update(id, {
+              name,
+              sku,
+              priceCents: Number(priceCents),
+              categoryId: Number(categoryId),
+              description: description || null,
+          });
+      } else {
+        await api.products.create({
+            name,
+            sku,
+            priceCents: Number(priceCents),
+          categoryId: Number(categoryId),
+          description: description || null,
+      });
+        }
+        setPForm({ id: null, name: "", sku: "", priceCents: "", categoryId: "", description: "" });
+        await load();
+    }
+
+    async function editProduct(p) {
+        setPForm({
+            id: p.id,
+            name: p.name,
+            sku: p.sku,
+            priceCents: p.priceCents,
+            categoryId: p.categoryId,
+            description: p.description || "",
+        });
+    }
+
+    async function deleteProduct(id) {
+        if (!window.confirm("¿Seguro que querés eliminar este producto?")) return;
+        await api.products.delete(id);
     await load();
   }
 
@@ -71,61 +100,44 @@ export default function Home() {
                   />
           <button>Agregar</button>
         </form>
-              <ul className="list">
+              <ul>
                   {cats.map((c) => (
-                      <li key={c.id} className="list-item">
-                          {c.name}
-                      </li>
-                  ))}
+              <li key={c.id}>{c.name}</li>
+          ))}
               </ul>
       </section>
 
           <section className="card">
-        <h2>Nuevo producto</h2>
+              <h2>{pForm.id ? "Editar producto" : "Nuevo producto"}</h2>
               <form
-                  onSubmit={addProduct}
+                  onSubmit={saveProduct}
                   style={{
                       display: "grid",
                       gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
                       gap: 10,
                   }}
               >
-                  <input
-                      placeholder="Nombre"
-                      value={pForm.name}
-                      onChange={(e) => setPForm({ ...pForm, name: e.target.value })}
-                  />
-                  <input
-                      placeholder="SKU"
-                      value={pForm.sku}
-                      onChange={(e) => setPForm({ ...pForm, sku: e.target.value })}
-                  />
+                  <input placeholder="Nombre" value={pForm.name} onChange={(e) => setPForm({ ...pForm, name: e.target.value })} />
+                  <input placeholder="SKU" value={pForm.sku} onChange={(e) => setPForm({ ...pForm, sku: e.target.value })} />
                   <input
                       type="number"
                       step="0.01"
                       placeholder="Precio ($)"
                       value={pForm.priceCents / 100 || ""}
-                      onChange={(e) =>
-                          setPForm({ ...pForm, priceCents: Math.round(Number(e.target.value) * 100) })
-                      }
+                      onChange={(e) => setPForm({ ...pForm, priceCents: Math.round(Number(e.target.value) * 100) })}
                   />
-                  <select
-                      value={pForm.categoryId}
-                      onChange={(e) => setPForm({ ...pForm, categoryId: e.target.value })}
-                  >
+                  <select value={pForm.categoryId} onChange={(e) => setPForm({ ...pForm, categoryId: e.target.value })}>
             <option value="">Categoría</option>
                       {cats.map((c) => (
-                          <option key={c.id} value={c.id}>
-                              {c.name}
-                          </option>
-                      ))}
+                <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
           </select>
                   <input
                       placeholder="Descripción (opcional)"
                       value={pForm.description}
                       onChange={(e) => setPForm({ ...pForm, description: e.target.value })}
                   />
-          <button>Crear</button>
+                  <button>{pForm.id ? "Guardar cambios" : "Crear"}</button>
         </form>
       </section>
 
@@ -140,6 +152,7 @@ export default function Home() {
                               <th>Precio</th>
                               <th>Categoría</th>
                               <th>Stock</th>
+                              <th>Acciones</th>
                           </tr>
                       </thead>
                       <tbody>
@@ -150,8 +163,12 @@ export default function Home() {
                                   <td>${(p.priceCents / 100).toFixed(2)}</td>
                                   <td>{p.category?.name}</td>
                                   <td style={{ textAlign: "center" }}>{p.stock ?? "..."}</td>
-                              </tr>
-                          ))}
+                      <td>
+                          <button style={{ background: "#ffc107", color: "#000", marginRight: 6 }} onClick={() => editProduct(p)}>✏️</button>
+                          <button style={{ background: "#dc3545" }} onClick={() => deleteProduct(p.id)}>🗑️</button>
+                      </td>
+                  </tr>
+              ))}
                       </tbody>
                   </table>
               </div>
