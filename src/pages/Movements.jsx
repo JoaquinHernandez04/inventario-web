@@ -4,51 +4,45 @@ import { api } from "../api";
 export default function Movements() {
     const [movs, setMovs] = useState([]);
     const [prods, setProds] = useState([]);
-    const [form, setForm] = useState({
-        productId: "",
-        type: "ENTRADA",
-        quantity: "",
-    });
+    const [mForm, setMForm] = useState({ productId: "", quantity: "", type: "entrada" });
 
   useEffect(() => {
       load();
   }, []);
 
     async function load() {
-      const [m, p] = await Promise.all([
-          api.movements.list(),
-          api.products.list(),
-      ]);
-      setMovs(m);
-      setProds(p);
+        const [m, p] = await Promise.all([api.movements.list(), api.products.list()]);
+        setMovs(m);
+        setProds(p);
   }
 
     async function addMovement(e) {
     e.preventDefault();
-      const { productId, type, quantity } = form;
-      if (!productId || !quantity) {
-          alert("Completa todos los campos");
-          return;
-      }
+        if (!mForm.productId || !mForm.quantity) return alert("Completá todos los campos");
     await api.movements.create({
-        productId: Number(productId),
-        type,
-        quantity: Number(quantity),
+        productId: Number(mForm.productId),
+        quantity: Number(mForm.quantity),
+        type: mForm.type,
     });
-      setForm({ productId: "", type: "ENTRADA", quantity: "" });
+        setMForm({ productId: "", quantity: "", type: "entrada" });
       await load();
   }
 
   return (
-      <div className="content">
-          <h1>Movimientos</h1>
-
+      <>
           <section className="card">
               <h2>Registrar movimiento</h2>
-              <form onSubmit={addMovement} className="mov-form">
+              <form
+                  onSubmit={addMovement}
+                  style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+                      gap: 10,
+                  }}
+              >
           <select
-                      value={form.productId}
-                      onChange={(e) => setForm({ ...form, productId: e.target.value })}
+                      value={mForm.productId}
+                      onChange={(e) => setMForm({ ...mForm, productId: e.target.value })}
           >
             <option value="">Producto</option>
                       {prods.map((p) => (
@@ -57,46 +51,33 @@ export default function Movements() {
               </option>
             ))}
                   </select>
-                  <select
-                      value={form.type}
-                      onChange={(e) => setForm({ ...form, type: e.target.value })}
-                  >
-                      <option value="ENTRADA">Entrada</option>
-                      <option value="SALIDA">Salida</option>
-                  </select>
           <input
                       type="number"
             placeholder="Cantidad"
-                      value={form.quantity}
-                      onChange={(e) => setForm({ ...form, quantity: e.target.value })}
+                      value={mForm.quantity}
+                      onChange={(e) => setMForm({ ...mForm, quantity: e.target.value })}
                   />
+                  <select
+                      value={mForm.type}
+                      onChange={(e) => setMForm({ ...mForm, type: e.target.value })}
+                  >
+                      <option value="entrada">Entrada</option>
+                      <option value="salida">Salida</option>
+                  </select>
           <button>Registrar</button>
         </form>
       </section>
 
           <section className="card">
-              <h2>Historial</h2>
-              <table>
-                  <thead>
-                      <tr>
-                          <th>Producto</th>
-                          <th>Tipo</th>
-                          <th>Cantidad</th>
-                          <th>Fecha</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      {movs.map((m) => (
-                          <tr key={m.id}>
-                              <td>{m.product?.name}</td>
-                              <td>{m.type}</td>
-                              <td>{m.quantity}</td>
-                              <td>{new Date(m.createdAt).toLocaleString()}</td>
-                          </tr>
-                      ))}
-                  </tbody>
-              </table>
+              <h2>Movimientos recientes</h2>
+              <ul className="list">
+                  {movs.slice(0, 10).map((m) => (
+                      <li key={m.id} className="list-item">
+                          {m.product?.name || "?"} — {m.type} ({m.quantity})
+                      </li>
+                  ))}
+              </ul>
       </section>
-      </div>
+      </>
   );
 }
