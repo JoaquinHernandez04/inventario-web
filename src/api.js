@@ -43,15 +43,28 @@ export const api = {
             method: "POST",
         body: JSON.stringify(data),
       }),
+      update: (id, data) =>
+          request(`/api/products/${id}`, {
+              method: "PUT",
+              body: JSON.stringify(data),
+          }),
+      delete: (id) =>
+          request(`/api/products/${id}`, {
+              method: "DELETE",
+          }),
       stock: (id) => request(`/api/products/${id}/stock`),
   },
 
-  movements: {
-      list: () => request("/api/movements"),
+    movements: {
+        list: () => request("/api/movements"),
     create: (data) =>
         request("/api/movements", {
             method: "POST",
-        body: JSON.stringify(data),
+          body: JSON.stringify({
+              productId: Number(data.productId),
+              type: data.type,
+              quantity: Number(data.quantity),
+          }),
       }),
     },
 };
