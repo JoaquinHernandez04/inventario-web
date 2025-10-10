@@ -4,7 +4,7 @@ export default function Login({ onLogin, theme }) {
     const [user, setUser] = useState("");
     const [pass, setPass] = useState("");
 
-    const handleLogin = (e) => {
+    const handleSubmit = (e) => {
     e.preventDefault();
       if (user === "Proyecto2025" && pass === "1234") {
       onLogin();
@@ -15,8 +15,8 @@ export default function Login({ onLogin, theme }) {
 
   return (
       <div className={`login-page ${theme}`}>
-          <form className="login-card" onSubmit={handleLogin}>
-              <h1>Inventario Pro</h1>
+          <form className="login-card" onSubmit={handleSubmit}>
+              <h1>📦 Inventario Pro</h1>
               <input
                   type="text"
                   placeholder="Usuario"
@@ -29,7 +29,7 @@ export default function Login({ onLogin, theme }) {
                   value={pass}
                   onChange={(e) => setPass(e.target.value)}
               />
-              <button>Ingresar</button>
+              <button type="submit">Ingresar</button>
           </form>
     </div>
   );

@@ -58,6 +58,7 @@ font-weight: 700;
 }
 
 /* 🌐 Nav Buttons */
+/* 🌐 Nav Buttons (igual que tenías) */
 .nav-btn {
 background: transparent;
     border: 1px solid var(--border);
@@ -79,23 +80,112 @@ background-color: var(--accent);
     border: none;
 }
 
-/* 🌗 Toggle */
+/* 🟩 Contenedor para sol/luna + logout */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+/* 🌗 Toggle y Logout (centrados y del mismo tamaño) */
+.theme-toggle,
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
 .theme-toggle {
 background: var(--accent);
     color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
-    margin-left: 10px;
-    cursor: pointer;
-    transition: 0.3s;
+font-size: 18px;
 }
 
-.theme-toggle:hover {
-transform: scale(1.1);
+.logout-btn {
+    background: #ff4d4f;
+    color: #fff;
+    font-size: 18px;
 }
+
+.theme-toggle:hover,
+.logout-btn:hover {
+    transform: scale(1.1);
+}
+
+.logout-btn:hover {
+    background-color: #ff6668;
+}
+
+/* 🟩 LOGIN PAGE — centrada, visible y coherente con el tema */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* 👈 Asegura que ocupe toda la pantalla */
+    width: 100%;
+    background-color: var(--bg);
+    /* 👈 Usa el fondo actual del tema */
+    transition: background-color 0.3s ease;
+}
+
+.login-card {
+    background-color: var(--bg-card);
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.login-card h2 {
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.login-card input {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--input-bg);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.login-card input::placeholder {
+    color: #aaa;
+}
+
+.login-card button {
+    background-color: var(--accent);
+    color: #fff;
+border: none;
+border-radius: 6px;
+    padding: 10px;
+    cursor: pointer;
+transition: background-color 0.3s, transform 0.2s;
+    font-weight: 600;
+}
+
+.login-card button:hover {
+    background-color: #5bb8ff;
+    transform: translateY(-2px);
+}
+
 
 /* 📱 Main content */
 .content {
@@ -219,6 +309,7 @@ input,
 table {
         font-size: 14px;
 }
+
   }
   }
   }
