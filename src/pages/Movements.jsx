@@ -29,7 +29,7 @@ export default function Movements() {
         const payload = {
             productId: Number(productId),
             quantity: Number(quantity),
-            type: type.toUpperCase(), // 👈 convierte "entrada" → "ENTRADA"
+            type: type === "entrada" ? "IN" : "OUT", 
         };
 
         try {
