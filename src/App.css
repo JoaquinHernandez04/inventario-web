@@ -37,7 +37,7 @@ min-height: 100vh;
     flex-direction: column;
 }
 
-/* Navbar */
+/* 🔝 Navbar */
 .navbar {
 display: flex;
     justify-content: space-between;
@@ -48,7 +48,7 @@ display: flex;
     position: sticky;
     top: 0;
     z-index: 100;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .logo {
@@ -57,7 +57,7 @@ font-weight: 700;
     color: var(--accent);
 }
 
-/* Botones navegación */
+/* 🌐 Nav Buttons */
 .nav-btn {
 background: transparent;
     border: 1px solid var(--border);
@@ -79,7 +79,7 @@ background-color: var(--accent);
     border: none;
 }
 
-/* Botón de tema */
+/* 🌗 Toggle */
 .theme-toggle {
 background: var(--accent);
     color: #fff;
@@ -97,7 +97,7 @@ background: var(--accent);
 transform: scale(1.1);
 }
 
-/* Contenido */
+/* 📱 Main content */
 .content {
 flex: 1;
     width: 90%;
@@ -105,7 +105,7 @@ flex: 1;
     margin: 30px auto;
 }
 
-/* Tarjetas */
+/* 🧱 Card */
 .card {
 background-color: var(--bg-card);
     border-radius: 10px;
@@ -127,7 +127,7 @@ from {
     }
 }
 
-/* Inputs y botones */
+/* 🧩 Inputs y botones */
 input,
 select {
     padding: 10px;
@@ -152,7 +152,7 @@ button:hover {
 background-color: #5bb8ff;
 }
 
-/* Tablas */
+/* 🧾 Tablas */
 table {
 width: 100%;
     border-collapse: collapse;
@@ -168,15 +168,41 @@ th {
 color: var(--accent);
 }
 
-/* Responsive */
+/* ✅ Eliminar puntos de listas */
+ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+li {
+    padding: 4px 0;
+}
+
+/* 📱 Responsive */
 @media (max-width: 768px) {
 .navbar {
-    flex-direction: column;
-        align-items: flex-start;
+    flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .logo {
+        width: auto;
+    }
+    
+    nav {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
     }
 
-  .nav-btn {
-      margin: 6px 0;
+  .nav-btn,
+  .theme-toggle {
+      margin: 0;
   }
 
   form {
