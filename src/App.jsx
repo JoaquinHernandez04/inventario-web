@@ -38,6 +38,15 @@ export default function App() {
                   <button className="theme-toggle" onClick={toggleTheme}>
                       {theme === "dark" ? "🌞" : "🌙"}
                   </button>
+                  <button
+                      className="nav-btn"
+                      onClick={() => {
+                          localStorage.removeItem("logged");
+                          window.location.reload();
+                      }}
+                  >
+                      🚪 Cerrar sesión
+                  </button>
               </nav>
           </header>
 
