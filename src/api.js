@@ -1,47 +1,56 @@
-const BASE = import.meta.env.VITE_API_URL || "https://inventario-api-plw6.onrender.com/api";
-const headers = {
-    "x-api-key": "super-secreta-123",
-    "Content-Type": "application/json"
-};
+const BASE_URL = "https://inventario-api-plw6.onrender.com";
+const API_KEY = "super-secreta-123"; // debe coincidir con la del backend
 
+// --- FUNCIONES AUXILIARES ---
+async function request(path, options = {}) {
+    const res = await fetch(`${BASE_URL}${path}`, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            "x-api-key": API_KEY,
+            ...(options.headers || {}),
+        },
+    });
+
+    if (!res.ok) {
+        const msg = await res.text();
+        throw new Error(`Error ${res.status}: ${msg}`);
+    }
+
+    // Si hay contenido, parseamos JSON
+    const contentType = res.headers.get("content-type");
+    if (contentType && contentType.includes("application/json")) {
+        return await res.json();
+    }
+    return null;
+}
+
+// --- ENDPOINTS DE LA API ---
 export const api = {
   categories: {
-        list: () => fetch(`${BASE}/categories`, { headers }).then(r => r.json()),
+        list: () => request("/api/categories"),
     create: (name) =>
-        fetch(`${BASE}/categories`, {
+        request("/api/categories", {
             method: "POST",
-          headers,
         body: JSON.stringify({ name }),
       }),
   },
 
   products: {
-      list: () => fetch(`${BASE}/products`, { headers }).then(r => r.json()),
+      list: () => request("/api/products"),
     create: (data) =>
-        fetch(`${BASE}/products`, {
+        request("/api/products", {
             method: "POST",
-          headers,
         body: JSON.stringify(data),
       }),
-      update: (id, data) =>
-          fetch(`${BASE}/products/${id}`, {
-              method: "PUT",
-              headers,
-              body: JSON.stringify(data),
-          }),
-      delete: (id) =>
-          fetch(`${BASE}/products/${id}`, {
-              method: "DELETE",
-              headers,
-          }),
+      stock: (id) => request(`/api/products/${id}/stock`),
   },
 
   movements: {
-      list: () => fetch(`${BASE}/movements`, { headers }).then(r => r.json()),
+      list: () => request("/api/movements"),
     create: (data) =>
-        fetch(`${BASE}/movements`, {
+        request("/api/movements", {
             method: "POST",
-          headers,
         body: JSON.stringify(data),
       }),
     },
