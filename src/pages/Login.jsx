@@ -7,7 +7,8 @@ export default function Login({ onLogin }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (form.user === "Proyecto2025" && form.pass === "12345") {
+      // Usuario fijo (puedes cambiarlo si querés)
+      if (form.user === "Proyecto2025" && form.pass === "1234") {
       localStorage.setItem("logged", "true");
       onLogin();
     } else {
@@ -32,7 +33,7 @@ export default function Login({ onLogin }) {
             value={form.pass}
             onChange={(e) => setForm({ ...form, pass: e.target.value })}
           />
-          <button>Ingresar</button>
+                  <button className="login-btn">Ingresar</button>
           {error && <p className="login-error">{error}</p>}
         </form>
       </div>

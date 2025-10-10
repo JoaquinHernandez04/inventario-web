@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
+/* 🎨 RESET GLOBAL */
 * {
 box-sizing: border-box;
     margin: 0;
@@ -13,6 +14,7 @@ font-family: 'Inter', system-ui, sans-serif;
     color: var(--text);
 }
 
+/* 🎨 Variables de color */
 :root {
 --bg: #0d0d0d;
     --bg-card: #1a1a1a;
@@ -31,6 +33,7 @@ font-family: 'Inter', system-ui, sans-serif;
     --input-bg: #f0f0f0;
 }
 
+/* 🧱 Layout principal */
 .app {
 min-height: 100vh;
     display: flex;
@@ -48,7 +51,7 @@ display: flex;
     position: sticky;
     top: 0;
     z-index: 100;
-box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .logo {
@@ -97,11 +100,12 @@ background: var(--accent);
 transform: scale(1.1);
 }
 
-/* 📱 Main content */
+/* 🧱 Contenido principal */
 .content {
 flex: 1;
-    width: 90%;
-    max-width: 1200px;
+width: 95%;
+    max-width: 1400px;
+    /* ← más ancho que antes */
     margin: 30px auto;
 }
 
@@ -111,7 +115,7 @@ background-color: var(--bg-card);
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 25px;
-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     animation: fadeIn 0.4s ease-in-out;
 }
 
@@ -119,18 +123,16 @@ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 from {
         opacity: 0;
         transform: translateY(10px);
-    }
-
     to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+            opacity: 1;
+                transform: translateY(0);
+            }
 }
-
+}
 /* 🧩 Inputs y botones */
 input,
 select {
-    padding: 10px;
+padding: 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
     background-color: var(--input-bg);
@@ -157,9 +159,10 @@ table {
 width: 100%;
     border-collapse: collapse;
 }
+
 th,
 td {
-    text-align: left;
+text-align: left;
     padding: 10px 6px;
     border-bottom: 1px solid var(--border);
 }
@@ -168,31 +171,26 @@ th {
 color: var(--accent);
 }
 
-/* ✅ Eliminar puntos de listas */
+/* ✅ Listas sin puntos */
 ul {
-    list-style: none;
+list-style: none;
     padding-left: 0;
     margin-top: 10px;
 }
 
 li {
-    padding: 4px 0;
+padding: 4px 0;
 }
 
 /* 📱 Responsive */
 @media (max-width: 768px) {
 .navbar {
     flex-wrap: wrap;
-        justify-content: space-between;
+    justify-content: space-between;
         align-items: center;
         gap: 8px;
-    }
     
-    .logo {
-        width: auto;
-    }
-    
-    nav {
+nav {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -202,7 +200,7 @@ li {
 
   .nav-btn,
   .theme-toggle {
-      margin: 0;
+    margin: 0;
   }
 
   form {
@@ -220,65 +218,73 @@ table {
     font-size: 14px;
 
 }
+/* 🔐 Pantalla de Login */
 .login-container {
-    min-height: 100vh;
+min-height: 100vh;
     background-color: var(--bg);
     display: flex;
     justify-content: center;
     align-items: center;
+animation: fadeIn 0.6s ease-in-out;
 }
 
 .login-card {
-    background-color: var(--bg-card);
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+background-color: var(--bg-card);
+padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
     width: 90%;
-    max-width: 360px;
-    animation: fadeIn 0.5s ease-in-out;
+max-width: 380px;
+    text-align: center;
 }
 
 .login-title {
-    color: var(--accent);
-    text-align: center;
-    margin-bottom: 20px;
-    font-weight: 700;
+color: var(--accent);
+font-weight: 700;
+margin-bottom: 25px;
+    font-size: 1.6rem;
 }
 
 .login-form {
-    display: flex;
+display: flex;
     flex-direction: column;
-    gap: 12px;
+gap: 14px;
 }
 
 .login-form input {
-    background-color: var(--input-bg);
+background-color: var(--input-bg);
     border: 1px solid var(--border);
-    padding: 10px;
+padding: 12px;
     border-radius: 6px;
     color: var(--text);
+font-size: 15px;
 }
 
-.login-form button {
+.login-btn {
     background-color: var(--accent);
     color: #fff;
     border: none;
     border-radius: 6px;
-    padding: 10px;
+padding: 12px;
+    font-size: 15px;
     cursor: pointer;
-    transition: 0.3s;
+transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 10px rgba(77, 171, 247, 0.3);
 }
 
-.login-form button:hover {
+.login-btn:hover {
     background-color: #5bb8ff;
+box-shadow: 0 0 15px rgba(91, 184, 255, 0.6);
+    transform: translateY(-2px);
 }
 
 .login-error {
-    color: #ff5c5c;
-    text-align: center;
+color: #ff5c5c;
+margin-top: 6px;
     font-size: 0.9rem;
+text-align: center;
 }
-
-}
+  }
+  }
 }
 }
