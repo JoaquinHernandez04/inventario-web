@@ -1,57 +1,52 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Home from "./pages/Home";
 import Movements from "./pages/Movements";
+import Login from "./pages/Login";
 import "./App.css";
 
 export default function App() {
-    const [view, setView] = useState("home");
-    const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
+    const [page, setPage] = useState("login");
+    const [theme, setTheme] = useState("dark");
+    const [isAuth, setIsAuth] = useState(false);
 
-    useEffect(() => {
-        document.body.className = theme === "light" ? "light" : "";
-        localStorage.setItem("theme", theme);
-    }, [theme]);
+    const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
-    function toggleTheme() {
-        setTheme(theme === "dark" ? "light" : "dark");
-    }
+    if (!isAuth) return <Login onLogin={() => setIsAuth(true)} theme={theme} />;
 
   return (
-      <div className="app">
+      <div className={`app ${theme}`}>
           <header className="navbar">
-              <div className="logo">
-                  📦 Inventario Pro
-              </div>
+              <div className="logo">📦 Inventario Pro</div>
               <nav>
                   <button
-                      className={view === "home" ? "nav-btn active" : "nav-btn"}
-                      onClick={() => setView("home")}
+                      className={`nav-btn ${page === "home" ? "active" : ""}`}
+                      onClick={() => setPage("home")}
                   >
                       Inventario
                   </button>
                   <button
-                      className={view === "movements" ? "nav-btn active" : "nav-btn"}
-                      onClick={() => setView("movements")}
+                      className={`nav-btn ${page === "movements" ? "active" : ""}`}
+                      onClick={() => setPage("movements")}
                   >
                       Movimientos
                   </button>
                   <button className="theme-toggle" onClick={toggleTheme}>
-                      {theme === "dark" ? "🌞" : "🌙"}
+                      {theme === "dark" ? "☀️" : "🌙"}
                   </button>
                   <button
                       className="nav-btn"
                       onClick={() => {
-                          localStorage.removeItem("logged");
-                          window.location.reload();
+                          setIsAuth(false);
+                          setPage("login");
                       }}
                   >
-                      🚪 Cerrar sesión
+                      Cerrar sesión
                   </button>
               </nav>
           </header>
 
           <main className="content">
-              {view === "home" ? <Home /> : <Movements />}
+              {page === "home" ? <Home /> : <Movements />}
           </main>
     </div>
   );
