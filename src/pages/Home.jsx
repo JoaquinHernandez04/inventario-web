@@ -14,9 +14,7 @@ export default function Home() {
         description: "",
   });
 
-    useEffect(() => {
-        load();
-    }, []);
+    useEffect(() => { load(); }, []);
 
   async function load() {
       const [c, p] = await Promise.all([
@@ -35,21 +33,30 @@ export default function Home() {
     await load();
   }
 
-    async function addProduct(e) {
+    async function addOrUpdateProduct(e) {
     e.preventDefault();
-        const { name, sku, priceCents, categoryId, description } = pForm;
+      const { name, sku, priceCents, categoryId, description } = pForm;
       if (!name || !sku || !priceCents || !categoryId) {
           alert("Completá todos los campos obligatorios");
       return;
-      }
-        await api.products.create({
-            name,
-            sku,
+    }
+
+      const data = {
+          name,
+          sku,
           priceCents: Math.round(Number(priceCents) * 100),
           description: description?.trim() || null,
           categoryId: Number(categoryId),
-      });
-        setPForm({ name: "", sku: "", priceCents: "", categoryId: "", description: "" });
+      };
+
+      if (editingId) {
+          await api.products.update(editingId, data);
+      } else {
+          await api.products.create(data);
+      }
+
+      setPForm({ name: "", sku: "", priceCents: "", categoryId: "", description: "" });
+      setEditingId(null);
       await load();
   }
 
@@ -64,22 +71,9 @@ export default function Home() {
         });
     }
 
-    async function saveEdit(e) {
-        e.preventDefault();
-        if (!editingId) return;
-        await api.products.update(editingId, {
-            ...pForm,
-            priceCents: Math.round(Number(pForm.priceCents) * 100),
-            categoryId: Number(pForm.categoryId),
-        });
-        setEditingId(null);
-        setPForm({ name: "", sku: "", priceCents: "", categoryId: "", description: "" });
-        await load();
-    }
-
     async function deleteProduct(id) {
-        if (!confirm("¿Eliminar producto?")) return;
-        await api.products.delete(id);
+      if (!confirm("¿Eliminar este producto?")) return;
+      await api.products.delete(id);
     await load();
   }
 
@@ -90,7 +84,7 @@ export default function Home() {
           {/* Categorías */}
           <section className="card">
         <h2>Categorías</h2>
-              <form onSubmit={addCategory} style={{ display: "flex", gap: 8 }}>
+              <form onSubmit={addCategory} style={{ display: "flex", gap: 8, marginBottom: 10 }}>
                   <input
                       placeholder="Nueva categoría"
                       value={catName}
@@ -108,7 +102,7 @@ export default function Home() {
           {/* Productos */}
           <section className="card">
               <h2>{editingId ? "Editar producto" : "Nuevo producto"}</h2>
-              <form onSubmit={editingId ? saveEdit : addProduct} className="prod-form">
+              <form onSubmit={addOrUpdateProduct} className="prod-form">
                   <input
                       placeholder="Nombre"
                       value={pForm.name}
