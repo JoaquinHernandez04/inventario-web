@@ -17,16 +17,31 @@ export default function Movements() {
   }
 
     async function addMovement(e) {
-    e.preventDefault();
-        if (!mForm.productId || !mForm.quantity) return alert("Completá todos los campos");
-    await api.movements.create({
-        productId: Number(mForm.productId),
-        quantity: Number(mForm.quantity),
-        type: mForm.type,
-    });
-        setMForm({ productId: "", quantity: "", type: "entrada" });
-      await load();
+        e.preventDefault();
+
+        const { productId, quantity, type } = mForm;
+
+        if (!productId || !quantity || Number(quantity) <= 0) {
+            alert("Completá todos los campos con valores válidos");
+            return;
+        }
+
+        const payload = {
+            productId: Number(productId),
+            quantity: Number(quantity),
+            type: type.toUpperCase(), // 👈 convierte "entrada" → "ENTRADA"
+        };
+
+        try {
+            await api.movements.create(payload);
+            setMForm({ productId: "", quantity: "", type: "entrada" });
+            await load();
+      alert("✅ Movimiento registrado correctamente");
+  } catch (err) {
+      console.error("Error al registrar movimiento:", err);
+      alert("❌ No se pudo registrar el movimiento");
   }
+    }
 
   return (
       <>
