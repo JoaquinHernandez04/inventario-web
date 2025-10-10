@@ -1,22 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
-/* 🔧 Reset global */
 * {
-box-sizing: border-box;
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
     transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
 }
 
 body {
-font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     background-color: var(--bg);
     color: var(--text);
 }
 
-/* 🎨 Paleta de colores */
 :root {
---bg: #0d0d0d;
+    --bg: #0d0d0d;
     --bg-card: #1a1a1a;
     --text: #e0e0e0;
     --accent: #4dabf7;
@@ -25,7 +23,7 @@ font-family: 'Inter', system-ui, sans-serif;
 }
 
 .light {
---bg: #f8f9fa;
+    --bg: #f8f9fa;
     --bg-card: #ffffff;
     --text: #222;
     --accent: #007bff;
@@ -33,16 +31,15 @@ font-family: 'Inter', system-ui, sans-serif;
     --input-bg: #f0f0f0;
 }
 
-/* 🧱 Layout principal */
 .app {
-min-height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
 /* 🔝 Navbar */
 .navbar {
-display: flex;
+    display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: var(--bg-card);
@@ -55,14 +52,14 @@ display: flex;
 }
 
 .logo {
-font-weight: 700;
+    font-weight: 700;
     font-size: 1.2rem;
     color: var(--accent);
 }
 
-/* 🌐 Botones de navegación */
+/* 🌐 Nav Buttons */
 .nav-btn {
-background: transparent;
+    background: transparent;
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 6px;
@@ -73,18 +70,18 @@ background: transparent;
 }
 
 .nav-btn:hover {
-background-color: var(--input-bg);
+    background-color: var(--input-bg);
 }
 
 .nav-btn.active {
-background-color: var(--accent);
+    background-color: var(--accent);
     color: #fff;
     border: none;
 }
 
-/* 🌗 Toggle de tema */
+/* 🌗 Toggle */
 .theme-toggle {
-background: var(--accent);
+    background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 50%;
@@ -97,20 +94,20 @@ background: var(--accent);
 }
 
 .theme-toggle:hover {
-transform: scale(1.1);
+    transform: scale(1.1);
 }
 
-/* 📋 Contenido principal */
+/* 📱 Main content */
 .content {
-flex: 1;
-    width: 95%;
-    max-width: 1400px;
-margin: 30px auto;
+    flex: 1;
+width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
 }
 
 /* 🧱 Card */
 .card {
-background-color: var(--bg-card);
+    background-color: var(--bg-card);
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 25px;
@@ -119,12 +116,11 @@ background-color: var(--bg-card);
 }
 
 @keyframes fadeIn {
-from {
+    from {
         opacity: 0;
         transform: translateY(10px);
-
 to {
-        opacity: 1;
+    opacity: 1;
         transform: translateY(0);
     }
 }
@@ -132,7 +128,7 @@ to {
 /* 🧩 Inputs y botones */
 input,
 select {
-padding: 10px;
+    padding: 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
     background-color: var(--input-bg);
@@ -141,7 +137,7 @@ padding: 10px;
 }
 
 button {
-background-color: var(--accent);
+    background-color: var(--accent);
     color: white;
     border: none;
     border-radius: 6px;
@@ -151,67 +147,56 @@ background-color: var(--accent);
 }
 
 button:hover {
-background-color: #5bb8ff;
+    background-color: #5bb8ff;
 }
 
 /* 🧾 Tablas */
 table {
-width: 100%;
+    width: 100%;
     border-collapse: collapse;
 }
 
 th,
 td {
-text-align: left;
+    text-align: left;
     padding: 10px 6px;
     border-bottom: 1px solid var(--border);
 }
 
 th {
-color: var(--accent);
+    color: var(--accent);
 }
 
-/* ✅ Listas sin puntos */
+/* ✅ Eliminar puntos de listas */
 ul {
-list-style: none;
+    list-style: none;
     padding-left: 0;
     margin-top: 10px;
 }
 
 li {
-padding: 4px 0;
+    padding: 4px 0;
 }
 
-/* 🧩 Formularios */
-.form-flex {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 10px;
-}
 /* 📱 Responsive */
 @media (max-width: 768px) {
-.navbar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
+    .navbar {
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
         gap: 8px;
+
 .logo {
         width: auto;
     }
-nav {
-    display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
+
+  nav {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+  }
 
   .nav-btn,
   .theme-toggle {
@@ -220,86 +205,20 @@ nav {
 
   form {
     display: flex;
-    flex-direction: column;
+        flex-direction: column;
 
 
 input,
     select,
     button {
-    width: 100%;
+        width: 100%;
 
 
 table {
-    font-size: 14px;
+        font-size: 14px;
 
 }
-/* 🔐 Login Page */
-.login-container {
-min-height: 100vh;
-    background-color: var(--bg);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    animation: fadeIn 0.6s ease-in-out;
-}
-
-.login-card {
-background-color: var(--bg-card);
-    padding: 40px;
-    border-radius: 14px;
-    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
-    width: 90%;
-    max-width: 380px;
-    text-align: center;
-}
-
-.login-title {
-color: var(--accent);
-    font-weight: 700;
-        margin-bottom: 25px;
-    font-size: 1.6rem;
-}
-
-.login-form {
-display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.login-form input {
-background-color: var(--input-bg);
-    border: 1px solid var(--border);
-    padding: 12px;
-    border-radius: 6px;
-    color: var(--text);
-    font-size: 15px;
-}
-
-.login-btn {
-background-color: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 12px;
-    font-size: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 0 10px rgba(77, 171, 247, 0.3);
-}
-
-.login-btn:hover {
-background-color: #5bb8ff;
-    box-shadow: 0 0 15px rgba(91, 184, 255, 0.6);
-    transform: translateY(-2px);
-}
-
-.login-error {
-color: #ff5c5c;
-    margin-top: 6px;
-    font-size: 0.9rem;
-    text-align: center;
-}
-}
-}
-}
-}
+  }
+  }
+  }
+  }

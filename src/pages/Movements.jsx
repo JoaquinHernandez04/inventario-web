@@ -18,6 +18,7 @@ export default function Movements() {
 
     async function addMovement(e) {
         e.preventDefault();
+
         const { productId, quantity, type } = mForm;
 
         if (!productId || !quantity || Number(quantity) <= 0) {
@@ -46,22 +47,33 @@ export default function Movements() {
       <>
           <section className="card">
               <h2>Registrar movimiento</h2>
-              <form onSubmit={addMovement} className="form-grid">
+              <form
+                  onSubmit={addMovement}
+                  style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+                      gap: 10,
+                  }}
+              >
           <select
                       value={mForm.productId}
                       onChange={(e) => setMForm({ ...mForm, productId: e.target.value })}
           >
             <option value="">Producto</option>
                       {prods.map((p) => (
-                          <option key={p.id} value={p.id}>{p.name}</option>
+                          <option key={p.id} value={p.id}>
+                              {p.name}
+                          </option>
             ))}
                   </select>
+
           <input
                       type="number"
             placeholder="Cantidad"
                       value={mForm.quantity}
                       onChange={(e) => setMForm({ ...mForm, quantity: e.target.value })}
                   />
+
                   <select
                       value={mForm.type}
                       onChange={(e) => setMForm({ ...mForm, type: e.target.value })}
@@ -69,6 +81,7 @@ export default function Movements() {
                       <option value="entrada">Entrada</option>
                       <option value="salida">Salida</option>
                   </select>
+
           <button>Registrar</button>
         </form>
       </section>

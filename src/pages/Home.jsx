@@ -48,8 +48,7 @@ export default function Home() {
       if (!name || !sku || !priceCents || !categoryId) {
           alert("Completá todos los campos");
       return;
-    }
-
+      }
       if (id) {
           await api.products.update(id, {
               name,
@@ -67,7 +66,6 @@ export default function Home() {
               description: description || null,
           });
       }
-
       setPForm({ id: null, name: "", sku: "", priceCents: "", categoryId: "", description: "" });
       await load();
   }
@@ -93,12 +91,8 @@ export default function Home() {
       <>
           <section className="card">
         <h2>Categorías</h2>
-              <form onSubmit={addCategory} className="form-flex">
-                  <input
-                      placeholder="Nueva categoría"
-                      value={catName}
-                      onChange={(e) => setCatName(e.target.value)}
-                  />
+              <form onSubmit={addCategory} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  <input placeholder="Nueva categoría" value={catName} onChange={(e) => setCatName(e.target.value)} />
           <button>Agregar</button>
         </form>
               <ul>
@@ -110,27 +104,17 @@ export default function Home() {
 
           <section className="card">
               <h2>{pForm.id ? "Editar producto" : "Nuevo producto"}</h2>
-              <form onSubmit={saveProduct} className="form-grid">
+              <form onSubmit={saveProduct} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10 }}>
                   <input placeholder="Nombre" value={pForm.name} onChange={(e) => setPForm({ ...pForm, name: e.target.value })} />
                   <input placeholder="SKU" value={pForm.sku} onChange={(e) => setPForm({ ...pForm, sku: e.target.value })} />
-                  <input
-                      type="number"
-                      step="0.01"
-                      placeholder="Precio ($)"
-                      value={pForm.priceCents / 100 || ""}
-                      onChange={(e) => setPForm({ ...pForm, priceCents: Math.round(Number(e.target.value) * 100) })}
-                  />
+                  <input type="number" step="0.01" placeholder="Precio ($)" value={pForm.priceCents / 100 || ""} onChange={(e) => setPForm({ ...pForm, priceCents: Math.round(Number(e.target.value) * 100) })} />
                   <select value={pForm.categoryId} onChange={(e) => setPForm({ ...pForm, categoryId: e.target.value })}>
             <option value="">Categoría</option>
                       {cats.map((c) => (
                           <option key={c.id} value={c.id}>{c.name}</option>
             ))}
           </select>
-                  <input
-                      placeholder="Descripción (opcional)"
-                      value={pForm.description}
-                      onChange={(e) => setPForm({ ...pForm, description: e.target.value })}
-                  />
+                  <input placeholder="Descripción (opcional)" value={pForm.description} onChange={(e) => setPForm({ ...pForm, description: e.target.value })} />
                   <button>{pForm.id ? "Guardar cambios" : "Crear"}</button>
         </form>
       </section>
