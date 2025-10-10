@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
-/* 🎨 RESET GLOBAL */
+/* 🔧 Reset global */
 * {
 box-sizing: border-box;
     margin: 0;
@@ -14,7 +14,7 @@ font-family: 'Inter', system-ui, sans-serif;
     color: var(--text);
 }
 
-/* 🎨 Variables de color */
+/* 🎨 Paleta de colores */
 :root {
 --bg: #0d0d0d;
     --bg-card: #1a1a1a;
@@ -60,7 +60,7 @@ font-weight: 700;
     color: var(--accent);
 }
 
-/* 🌐 Nav Buttons */
+/* 🌐 Botones de navegación */
 .nav-btn {
 background: transparent;
     border: 1px solid var(--border);
@@ -82,7 +82,7 @@ background-color: var(--accent);
     border: none;
 }
 
-/* 🌗 Toggle */
+/* 🌗 Toggle de tema */
 .theme-toggle {
 background: var(--accent);
     color: #fff;
@@ -100,13 +100,12 @@ background: var(--accent);
 transform: scale(1.1);
 }
 
-/* 🧱 Contenido principal */
+/* 📋 Contenido principal */
 .content {
 flex: 1;
-width: 95%;
+    width: 95%;
     max-width: 1400px;
-    /* ← más ancho que antes */
-    margin: 30px auto;
+margin: 30px auto;
 }
 
 /* 🧱 Card */
@@ -123,10 +122,11 @@ background-color: var(--bg-card);
 from {
         opacity: 0;
         transform: translateY(10px);
-    to {
-            opacity: 1;
-                transform: translateY(0);
-            }
+
+to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 }
 /* 🧩 Inputs y botones */
@@ -182,16 +182,31 @@ li {
 padding: 4px 0;
 }
 
+/* 🧩 Formularios */
+.form-flex {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+}
 /* 📱 Responsive */
 @media (max-width: 768px) {
 .navbar {
     flex-wrap: wrap;
     justify-content: space-between;
-        align-items: center;
+    align-items: center;
         gap: 8px;
-    
+.logo {
+        width: auto;
+    }
 nav {
-        display: flex;
+    display: flex;
         flex-direction: row;
         align-items: center;
         gap: 8px;
@@ -218,73 +233,73 @@ table {
     font-size: 14px;
 
 }
-/* 🔐 Pantalla de Login */
+/* 🔐 Login Page */
 .login-container {
 min-height: 100vh;
     background-color: var(--bg);
     display: flex;
     justify-content: center;
     align-items: center;
-animation: fadeIn 0.6s ease-in-out;
+    animation: fadeIn 0.6s ease-in-out;
 }
 
 .login-card {
 background-color: var(--bg-card);
-padding: 40px;
+    padding: 40px;
     border-radius: 14px;
     box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
     width: 90%;
-max-width: 380px;
+    max-width: 380px;
     text-align: center;
 }
 
 .login-title {
 color: var(--accent);
-font-weight: 700;
-margin-bottom: 25px;
+    font-weight: 700;
+        margin-bottom: 25px;
     font-size: 1.6rem;
 }
 
 .login-form {
 display: flex;
     flex-direction: column;
-gap: 14px;
+    gap: 14px;
 }
 
 .login-form input {
 background-color: var(--input-bg);
     border: 1px solid var(--border);
-padding: 12px;
+    padding: 12px;
     border-radius: 6px;
     color: var(--text);
-font-size: 15px;
+    font-size: 15px;
 }
 
 .login-btn {
-    background-color: var(--accent);
+background-color: var(--accent);
     color: #fff;
     border: none;
     border-radius: 6px;
-padding: 12px;
+    padding: 12px;
     font-size: 15px;
     cursor: pointer;
-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
     box-shadow: 0 0 10px rgba(77, 171, 247, 0.3);
 }
 
 .login-btn:hover {
-    background-color: #5bb8ff;
-box-shadow: 0 0 15px rgba(91, 184, 255, 0.6);
+background-color: #5bb8ff;
+    box-shadow: 0 0 15px rgba(91, 184, 255, 0.6);
     transform: translateY(-2px);
 }
 
 .login-error {
 color: #ff5c5c;
-margin-top: 6px;
+    margin-top: 6px;
     font-size: 0.9rem;
-text-align: center;
+    text-align: center;
 }
-  }
-  }
+}
+}
 }
 }

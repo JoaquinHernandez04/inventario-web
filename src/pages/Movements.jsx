@@ -18,7 +18,6 @@ export default function Movements() {
 
     async function addMovement(e) {
         e.preventDefault();
-
         const { productId, quantity, type } = mForm;
 
         if (!productId || !quantity || Number(quantity) <= 0) {
@@ -29,7 +28,7 @@ export default function Movements() {
         const payload = {
             productId: Number(productId),
             quantity: Number(quantity),
-            type: type === "entrada" ? "IN" : "OUT", 
+            type: type === "entrada" ? "IN" : "OUT",
         };
 
         try {
@@ -37,33 +36,24 @@ export default function Movements() {
             setMForm({ productId: "", quantity: "", type: "entrada" });
             await load();
       alert("✅ Movimiento registrado correctamente");
-  } catch (err) {
+      } catch (err) {
       console.error("Error al registrar movimiento:", err);
       alert("❌ No se pudo registrar el movimiento");
-  }
+        }
     }
 
   return (
       <>
           <section className="card">
               <h2>Registrar movimiento</h2>
-              <form
-                  onSubmit={addMovement}
-                  style={{
-                      display: "grid",
-                      gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-                      gap: 10,
-                  }}
-              >
+              <form onSubmit={addMovement} className="form-grid">
           <select
                       value={mForm.productId}
                       onChange={(e) => setMForm({ ...mForm, productId: e.target.value })}
           >
             <option value="">Producto</option>
                       {prods.map((p) => (
-              <option key={p.id} value={p.id}>
-                    {p.name}
-              </option>
+                          <option key={p.id} value={p.id}>{p.name}</option>
             ))}
                   </select>
           <input

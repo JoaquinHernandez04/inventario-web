@@ -7,11 +7,11 @@ export default function Home() {
     const [catName, setCatName] = useState("");
     const [pForm, setPForm] = useState({
         id: null,
-      name: "",
-      sku: "",
-      priceCents: "",
-      categoryId: "",
-      description: "",
+        name: "",
+        sku: "",
+        priceCents: "",
+        categoryId: "",
+        description: "",
   });
 
     useEffect(() => {
@@ -44,32 +44,33 @@ export default function Home() {
 
     async function saveProduct(e) {
     e.preventDefault();
-        const { id, name, sku, priceCents, categoryId, description } = pForm;
+      const { id, name, sku, priceCents, categoryId, description } = pForm;
       if (!name || !sku || !priceCents || !categoryId) {
           alert("Completá todos los campos");
       return;
     }
 
-        if (id) {
-            await api.products.update(id, {
-                name,
-                sku,
-                priceCents: Number(priceCents),
-                categoryId: Number(categoryId),
-                description: description || null,
-            });
-        } else {
-            await api.products.create({
-                name,
-                sku,
-                priceCents: Number(priceCents),
-                categoryId: Number(categoryId),
-                description: description || null,
-            });
-        }
-        setPForm({ id: null, name: "", sku: "", priceCents: "", categoryId: "", description: "" });
-        await load();
-    }
+      if (id) {
+          await api.products.update(id, {
+              name,
+              sku,
+              priceCents: Number(priceCents),
+              categoryId: Number(categoryId),
+              description: description || null,
+          });
+      } else {
+          await api.products.create({
+              name,
+              sku,
+              priceCents: Number(priceCents),
+              categoryId: Number(categoryId),
+              description: description || null,
+          });
+      }
+
+      setPForm({ id: null, name: "", sku: "", priceCents: "", categoryId: "", description: "" });
+      await load();
+  }
 
     async function editProduct(p) {
         setPForm({
@@ -92,7 +93,7 @@ export default function Home() {
       <>
           <section className="card">
         <h2>Categorías</h2>
-              <form onSubmit={addCategory} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <form onSubmit={addCategory} className="form-flex">
                   <input
                       placeholder="Nueva categoría"
                       value={catName}
@@ -109,14 +110,7 @@ export default function Home() {
 
           <section className="card">
               <h2>{pForm.id ? "Editar producto" : "Nuevo producto"}</h2>
-              <form
-                  onSubmit={saveProduct}
-                  style={{
-                      display: "grid",
-                      gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-                      gap: 10,
-                  }}
-              >
+              <form onSubmit={saveProduct} className="form-grid">
                   <input placeholder="Nombre" value={pForm.name} onChange={(e) => setPForm({ ...pForm, name: e.target.value })} />
                   <input placeholder="SKU" value={pForm.sku} onChange={(e) => setPForm({ ...pForm, sku: e.target.value })} />
                   <input
